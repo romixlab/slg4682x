@@ -50,6 +50,17 @@ impl<I2C: I2c> Slg46824x<I2C> {
         Ok(())
     }
 
+    /// Read up to 256 bytes (2048 bits) from the EEPROM (SLG46826 only).
+    /// Returns an [Error::OutOfBounds] if (data.len() + word_addr > 256).
+    pub fn read_eeprom(&mut self, word_addr: u8, data: &mut [u8]) -> Result<(), Error<I2C::Error>> {
+        if word_addr as usize + data.len() > 256 {
+            return Err(Error::OutOfBounds);
+        }
+        self.i2c
+            .write_read(self.eeprom_addr(), &[word_addr], data)?;
+        Ok(())
+    }
+
     pub fn write_ram_masked(
         &mut self,
         bit_range: RangeInclusive<usize>,
@@ -147,6 +158,15 @@ impl<I2C: I2c> Slg46824x<I2C> {
             .with_a8(false)
             .into_bits()
     }
+
+    fn eeprom_addr(&self) -> u8 {
+        I2cAddress::new()
+            .with_control_code(self.slave_select)
+            .with_a10(false)
+            .with_a9(true)
+            .with_a8(true)
+            .into_bits()
+    }
 }
 
 #[bitfield(u8, order = Msb)]
@@ -209,6 +229,22 @@ mod tests {
                 _ => embedded_hal::i2c::ErrorKind::Other,
             }
         }
+    }
+
+    #[test]
+    fn block_addresses() {
+        let slg = Slg46824x::new_default(I2cMock::default());
+        assert_eq!(slg.ram_addr(), 0x08);
+        assert_eq!(slg.nvm_addr(), 0x0A);
+        assert_eq!(slg.eeprom_addr(), 0x0B);
+    }
+
+    #[test]
+    fn read_eeprom_out_of_bounds() {
+        let mut slg = Slg46824x::new_default(I2cMock::default());
+        let mut data = [0u8; 2];
+        assert!(slg.read_eeprom(255, &mut data).is_err());
+        assert!(slg.read_eeprom(254, &mut data).is_ok());
     }
 
     #[test]
