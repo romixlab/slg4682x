@@ -1,4 +1,4 @@
-use std::ops::RangeInclusive;
+use core::ops::RangeInclusive;
 
 pub struct MatrixOutput(RangeInclusive<usize>);
 

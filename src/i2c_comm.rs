@@ -1,7 +1,7 @@
 use crate::Error;
 use bitfield_struct::bitfield;
+use core::ops::RangeInclusive;
 use embedded_hal::i2c::I2c;
-use std::ops::RangeInclusive;
 
 /// See p.113 of the datasheet
 const MASK_REG: u8 = 0xC9;
