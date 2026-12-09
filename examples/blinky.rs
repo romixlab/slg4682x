@@ -1,11 +1,19 @@
+#[cfg(not(feature = "async"))]
 use anyhow::Result;
+#[cfg(not(feature = "async"))]
 use slg4682x::i2c_comm::Slg46824x;
+#[cfg(not(feature = "async"))]
 use slg4682x::matrix_input::{GND, VDD};
+#[cfg(not(feature = "async"))]
 use slg4682x::matrix_output::MX77_IO7;
+#[cfg(not(feature = "async"))]
 use std::thread::sleep;
+#[cfg(not(feature = "async"))]
 use std::time::Duration;
+#[cfg(not(feature = "async"))]
 use usb4604::{Level, Pio, Usb4604};
 
+#[cfg(not(feature = "async"))]
 fn main() -> Result<()> {
     let usb4604 = Usb4604::open_auto()?;
 
@@ -26,4 +34,9 @@ fn main() -> Result<()> {
     slg.matrix_wire(MX77_IO7, slg4682x::matrix_input::LUT2_0_DFF0_OUT)?;
 
     Ok(())
+}
+
+#[cfg(feature = "async")]
+fn main() {
+    panic!("Feature `async` must NOT be enabled to run this example.");
 }

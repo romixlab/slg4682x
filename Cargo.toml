@@ -8,13 +8,17 @@ description = "SLG46824 and SLG46826 Mixed-Signal Matrix HAL with support for re
 
 [dependencies]
 embedded-hal = "1.0"
+embedded-hal-async = { version = "1.0", optional = true }
+maybe-async-cfg = "0.2.5"
 bitfield-struct = "0.12"
 
 [features]
 default = ["std"]
 std = []
+async = ["dep:embedded-hal-async"]
 
 [dev-dependencies]
 anyhow = "1.0"
 usb4604 = "0.2"
 ihex = "3.0"
+tokio = { version = "1", features = ["rt", "macros"] }
