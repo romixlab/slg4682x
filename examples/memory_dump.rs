@@ -1,8 +1,13 @@
+#[cfg(not(feature = "async"))]
 use anyhow::Result;
+#[cfg(not(feature = "async"))]
 use ihex::Record;
+#[cfg(not(feature = "async"))]
 use slg4682x::i2c_comm::Slg46824x;
+#[cfg(not(feature = "async"))]
 use usb4604::{Level, Pio, Usb4604};
 
+#[cfg(not(feature = "async"))]
 fn main() -> Result<()> {
     let usb4604 = Usb4604::open_auto()?;
 
@@ -25,4 +30,9 @@ fn main() -> Result<()> {
     println!("{object}");
 
     Ok(())
+}
+
+#[cfg(feature = "async")]
+fn main() {
+    panic!("Feature `async` must NOT be enabled to run this example.");
 }

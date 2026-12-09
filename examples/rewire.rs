@@ -1,9 +1,15 @@
+#[cfg(not(feature = "async"))]
 use anyhow::Result;
+#[cfg(not(feature = "async"))]
 use slg4682x::i2c_comm::Slg46824x;
+#[cfg(not(feature = "async"))]
 use slg4682x::matrix_input::{GND, IO0_DIGITAL_INPUT, VDD};
+#[cfg(not(feature = "async"))]
 use slg4682x::matrix_output::{MX12_IN1_LUT3_1_DIN_DFF4, MX80_IO9};
+#[cfg(not(feature = "async"))]
 use usb4604::{Level, Pio, Usb4604};
 
+#[cfg(not(feature = "async"))]
 fn main() -> Result<()> {
     let args = std::env::args().collect::<Vec<_>>();
     let action = args.get(1).expect("gnd or vdd");
@@ -26,4 +32,9 @@ fn main() -> Result<()> {
     }
 
     Ok(())
+}
+
+#[cfg(feature = "async")]
+fn main() {
+    panic!("Feature `async` must NOT be enabled to run this example.");
 }
